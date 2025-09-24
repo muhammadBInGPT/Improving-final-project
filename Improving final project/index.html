@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>improving</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    .carousel {
+      width: 300px;
+      overflow: hidden;
+      margin: auto;
+    }
+    .track {
+      display: flex;
+      transition: transform 0.5s;
+    }
+    .track img {
+      width: 300px;
+      height: 200px;
+      display: block;
+    }
+    .counter {
+      margin-top: 10px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <!--Carousel-->
+  <div class="carousel">
+    <div class="track" id="track">
+      <img src="img/001.png">
+      <img src="img/002.png">
+      <img src="img/003.png">
+      <img src="img/004.png">
+    </div>
+  </div>
+
+  <!--Counter-->
+  <div class="counter">
+    Views: <span id="visitorCount">0</span>
+  </div>
+
+  <script>
+    // =====Carousel=====
+    let i = 0;
+    const track = document.getElementById("track");
+    const slides = document.querySelectorAll("#track img");
+
+    setInterval(() => {
+      i = (i + 1) % slides.length;
+      track.style.transform = `translateX(${-i * 300}px)`;
+    }, 2000);
+
+    // =====Counter=====
+    let count = localStorage.getItem("visitorCount") || 0;
+    count++;
+    localStorage.setItem("visitorCount", count);
+
+    document.getElementById("visitorCount").textContent = count;
+    document.getElementById("visitorCountTh").textContent = count;
+  </script>
+</body>
+</html>
